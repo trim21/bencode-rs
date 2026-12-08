@@ -27,7 +27,7 @@ dev = [
   "abi3audit==0.0.26",
   "maturin==1.16.0",
   "pytest==9.2.0",
-  "pytest-codspeed==5.0.4",
+  "pytest-codspeed==5.1.0",
   "pytest-github-actions-annotate-failures==0.4.3",
   "twine==7.0.0",
 ]
