@@ -24,7 +24,7 @@ Homepage = 'https://github.com/trim21/bencode-rs'
 
 [dependency-groups]
 dev = [
-  "abi3audit==0.0.26",
+  "abi3audit==0.0.27",
   "maturin==1.17.3",
   "pytest==9.2.0",
   "pytest-codspeed==5.1.0",
