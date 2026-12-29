@@ -131,7 +131,7 @@ fn encode_dataclasses<'py>(
     let fields = fields_func.call1((value,))?;
 
     #[allow(clippy::type_complexity)]
-    let mut sv: SmallVec<[(Cow<[u8]>, Bound<'_, PyAny>); 8]> = SmallVec::new();
+    let mut sv: SmallVec<(Cow<[u8]>, Bound<'_, PyAny>), 8> = SmallVec::new();
 
     for field in fields.try_iter()? {
         let field = field?;
@@ -400,7 +400,7 @@ fn encode_dict<'py>(ctx: &mut Context, py: Python<'py>, v: &Bound<'py, PyDict>) 
     ctx.buf.put_u8(b'd');
 
     #[allow(clippy::type_complexity)]
-    let mut sv: SmallVec<[(Cow<[u8]>, Bound<'_, PyAny>); 8]> = SmallVec::with_capacity(v.len());
+    let mut sv: SmallVec<(Cow<[u8]>, Bound<'_, PyAny>), 8> = SmallVec::with_capacity(v.len());
 
     for (key, value) in v.iter() {
         if let Ok(s) = key.extract::<&str>() {

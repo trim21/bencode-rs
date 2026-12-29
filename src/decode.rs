@@ -274,7 +274,7 @@ impl<'a> Decoder<'a> {
     fn decode_list(&mut self, depth: usize) -> PyResult<Py<PyAny>> {
         self.check_depth(depth)?;
         self.index += 1;
-        let mut l = smallvec::SmallVec::<[Py<PyAny>; 8]>::new();
+        let mut l = smallvec::SmallVec::<Py<PyAny>, 8>::new();
 
         loop {
             match self.bytes.get(self.index) {
