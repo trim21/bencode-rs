@@ -64,6 +64,15 @@ jobs:
           - '3.13'
           - '3.14'
           - '3.15'
+        exclude:
+          - os: macos-15
+            python-version: '3.11'
+          - os: macos-15
+            python-version: '3.12'
+          - os: macos-15
+            python-version: '3.13'
+          - os: macos-15
+            python-version: '3.14'
 
     runs-on: '${{ matrix.os }}'
 
